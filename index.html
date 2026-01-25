@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel Ticket Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f6f7;
+    color:#222;
+}
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#fff;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+.cta{
+    background:#0a2540;
+    color:#fff;
+    padding:10px 20px;
+    border-radius:4px;
+    text-decoration:none;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:url("p1.jpeg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    position:relative;
+    border-radius:0 0 100px 100px;
+    overflow:hidden;
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+}
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.8rem;
+    margin-bottom:20px;
+}
+.hero button{
+    margin-top:25px;
+    padding:14px 40px;
+    border:none;
+    background:linear-gradient(135deg, #8ef1c7 0%, #5dd4a4 100%);
+    color:#0a2540;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:50px;
+    box-shadow:0 4px 15px rgba(142,241,199,0.4);
+    transition:all 0.3s ease;
+}
+.hero button:hover{
+    background:linear-gradient(135deg, #5dd4a4 0%, #3db88a 100%);
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px rgba(142,241,199,0.6);
+}
+.hero button:active{
+    transform:translateY(-1px);
+    box-shadow:0 4px 15px rgba(142,241,199,0.4);
+}
+
+/* SEARCH BAR */
+.search-section{
+    background:#fff;
+    padding:40px 8%;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    position:relative;
+    top:-50px;
+    margin-bottom:30px;
+    border-radius:10px;
+    margin-left:8%;
+    margin-right:8%;
+    width:auto;
+}
+.search-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;
+    align-items:end;
+}
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+.form-group label{
+    font-weight:600;
+    margin-bottom:8px;
+    color:#333;
+    font-size:14px;
+}
+.form-group input,
+.form-group select{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    font-size:14px;
+}
+.search-btn{
+    background:#0a2540;
+    color:#fff;
+    padding:12px 30px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+.search-btn:hover{
+    background:#8ef1c7;
+    color:#0a2540;
+}
+
+/* TRAVEL OPTIONS */
+.travel-types{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-bottom:40px;
+    padding:20px 8%;
+}
+.travel-option{
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+    border:2px solid transparent;
+}
+.travel-option:hover{
+    border:2px solid #0a2540;
+    transform:scale(1.05);
+}
+.travel-option h3{
+    color:#0a2540;
+    margin:10px 0;
+}
+
+/* SECTION */
+.section{
+    padding:100px 8%;
+    background:linear-gradient(135deg, rgba(10,37,64,0.02) 0%, rgba(44,90,160,0.02) 100%);
+}
+.center{
+    text-align:center;
+}
+.section h2{
+    font-family:'Playfair Display',serif;
+    font-size:2.6rem;
+    background:linear-gradient(135deg, #0a2540 0%, #2c5aa0 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* TEAM */
+.team{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    margin-top:50px;
+}
+.card{
+    display:flex;
+    gap:20px;
+}
+.card img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* MISSION */
+.mission{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+.mission-box{
+    background:#fff;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    text-align:center;
+}
+.features div{
+    padding:20px;
+}
+
+/* FACILITIES SECTION */
+.facilities-section{
+    background:linear-gradient(135deg, rgba(10,37,64,0.03) 0%, rgba(142,241,199,0.02) 100%);
+}
+.facilities-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+.facility-card{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    padding:35px 30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(10,37,64,0.1);
+    transition:all 0.3s ease;
+    border:2px solid transparent;
+    border-top:4px solid #2c5aa0;
+}
+.facility-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 45px rgba(10,37,64,0.2);
+    border:2px solid #8ef1c7;
+}
+.facility-icon{
+    font-size:48px;
+    margin-bottom:15px;
+    display:inline-block;
+    background:linear-gradient(135deg, #0a2540 0%, #2c5aa0 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    filter:drop-shadow(0 2px 4px rgba(10,37,64,0.1));
+}
+.facility-card h3{
+    color:#0a2540;
+    font-size:18px;
+    margin:15px 0 10px 0;
+    font-weight:600;
+}
+.facility-card p{
+    color:#666;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* SERVICES */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.service-card{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(10,37,64,0.1);
+    border-left:4px solid #2c5aa0;
+}
+.service-card img{
+    width:100%;
+}
+.service-card div{
+    padding:20px;
+}
+
+/* POPULAR WEBSITES */
+.popular-websites{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+.website-btn{
+    background:#0a2540;
+    color:#fff;
+    padding:15px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:500;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+}
+.website-btn:hover{
+    background:#8ef1c7;
+    color:#0a2540;
+}
+
+/* DEALS & OFFERS */
+.deals-section{
+    background:linear-gradient(135deg,#0a2540 0%,#2c5aa0 100%);
+    color:#fff;
+    padding:50px 8%;
+    margin:50px 0;
+}
+.deals-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+.deal-card{
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.2);
+}
+.deal-card h4{
+    font-size:20px;
+    margin-bottom:10px;
+}
+.discount-badge{
+    background:#8ef1c7;
+    color:#0a2540;
+    padding:8px 15px;
+    border-radius:5px;
+    font-weight:600;
+    display:inline-block;
+    margin:10px 0;
+}
+
+/* TESTIMONIALS */
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+.testimonial-card{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(10,37,64,0.1);
+    border-top:3px solid #2c5aa0;
+}
+.rating{
+    color:#ffc107;
+    margin-bottom:10px;
+}
+.stars{
+    font-size:20px;
+}
+
+/* BENEFITS SECTION */
+.benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+.benefit-card{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(10,37,64,0.1);
+    transition:0.3s;
+    border-top:4px solid #2c5aa0;
+}
+.benefit-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+.benefit-img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.benefit-content{
+    padding:25px;
+}
+.benefit-icon{
+    font-size:32px;
+    margin-bottom:10px;
+}
+.benefit-card h3{
+    color:#0a2540;
+    margin-bottom:10px;
+    font-size:18px;
+}
+.benefit-card p{
+    color:#666;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* POPULAR TICKETS */
+.popular-tickets{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+.ticket-card{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(10,37,64,0.1);
+    border-left:4px solid #2c5aa0;
+}
+.ticket-route{
+    font-size:18px;
+    font-weight:600;
+    color:#0a2540;
+    margin-bottom:10px;
+}
+.ticket-details{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+    padding:10px 0;
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+}
+.ticket-info{
+    text-align:center;
+    flex:1;
+}
+.ticket-time{
+    font-size:16px;
+    font-weight:600;
+    color:#333;
+}
+.ticket-label{
+    font-size:12px;
+    color:#999;
+    margin-top:5px;
+}
+.ticket-price{
+    background:#8ef1c7;
+    color:#0a2540;
+    padding:8px 15px;
+    border-radius:5px;
+    font-weight:600;
+    display:inline-block;
+    margin-top:10px;
+}
+.ticket-btn{
+    background:#0a2540;
+    color:#fff;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+    width:100%;
+    font-weight:600;
+}
+.ticket-btn:hover{
+    background:#8ef1c7;
+    color:#0a2540;
+}
+
+/* OFFERS */
+.offers-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+.offer-card{
+    background:linear-gradient(135deg,#0a2540 0%,#2c5aa0 100%);
+    color:#fff;
+    padding:25px;
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+}
+.offer-badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#8ef1c7;
+    color:#0a2540;
+    padding:8px 15px;
+    border-radius:5px;
+    font-weight:600;
+    font-size:14px;
+}
+.offer-card h3{
+    margin-bottom:10px;
+    font-size:18px;
+}
+.coupon-code{
+    background:rgba(255,255,255,0.2);
+    padding:10px;
+    border-radius:5px;
+    margin:15px 0;
+    font-weight:600;
+    font-size:16px;
+    border:2px dashed #8ef1c7;
+}
+.offer-details{
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* ABOUT */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+/* FOOTER */
+footer{
+    background:#0a2540;
+    color:#fff;
+    padding:50px 8%;
+}
+footer p{
+    opacity:0.8;
+}
+.footer-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+    margin-bottom:30px;
+}
+.footer-section h4{
+    margin-bottom:15px;
+    font-size:1.2rem;
+}
+.footer-section a{
+    display:block;
+    color:#8ef1c7;
+    text-decoration:none;
+    margin:8px 0;
+}
+.footer-section a:hover{
+    text-decoration:underline;
+}
+.footer-bottom{
+    border-top:1px solid rgba(142,241,199,0.3);
+    padding-top:30px;
+    text-align:center;
+}
+
+/* SIGN IN */
+.signin-container{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+.signin-form{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    padding:50px 45px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(10,37,64,0.1);
+    border-top:5px solid #2c5aa0;
+}
+.signin-form h2{
+    color:#0a2540;
+    margin-bottom:10px;
+    font-family:'Playfair Display',serif;
+}
+.signin-form > p{
+    color:#666;
+    margin-bottom:30px;
+    font-size:14px;
+}
+.signin-form .form-group{
+    margin-bottom:20px;
+}
+.signin-form label{
+    display:block;
+    color:#333;
+    font-weight:600;
+    margin-bottom:8px;
+    font-size:14px;
+}
+.signin-form input[type="email"],
+.signin-form input[type="password"]{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    font-size:14px;
+    font-family:'Poppins',sans-serif;
+}
+.signin-form input[type="email"]:focus,
+.signin-form input[type="password"]:focus{
+    outline:none;
+    border-color:#0a2540;
+    box-shadow:0 0 5px rgba(10,37,64,0.2);
+}
+.remember-forgot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+    font-size:14px;
+}
+.remember-forgot label{
+    display:flex;
+    align-items:center;
+    margin-bottom:0;
+}
+.remember-forgot input[type="checkbox"]{
+    margin-right:5px;
+    cursor:pointer;
+}
+.remember-forgot a{
+    color:#0a2540;
+    text-decoration:none;
+}
+.remember-forgot a:hover{
+    text-decoration:underline;
+}
+.signin-btn{
+    width:100%;
+    background:#0a2540;
+    color:#fff;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+.signin-btn:hover{
+    background:#8ef1c7;
+    color:#0a2540;
+}
+.signup-link{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+}
+.signup-link a{
+    color:#0a2540;
+    text-decoration:none;
+    font-weight:600;
+}
+.signup-link a:hover{
+    text-decoration:underline;
+}
+.signin-image{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 50px rgba(10,37,64,0.25);
+    transition:0.3s;
+}
+.signin-image img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+/* SIGN UP */
+.signup-container{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:60px;
+    align-items:center;
+}
+.signup-form{
+    background:linear-gradient(135deg, #fff 0%, #f0f8f5 100%);
+    padding:50px 45px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(10,37,64,0.1);
+    order:2;
+    border-top:5px solid #2c5aa0;
+}
+.signup-form h2{
+    color:#0a2540;
+    margin-bottom:10px;
+    font-family:'Playfair Display',serif;
+}
+.signup-form > p{
+    color:#666;
+    margin-bottom:30px;
+    font-size:14px;
+}
+.signup-form .form-group{
+    margin-bottom:20px;
+}
+.signup-form label{
+    display:block;
+    color:#333;
+    font-weight:600;
+    margin-bottom:8px;
+    font-size:14px;
+}
+.signup-form input[type="text"],
+.signup-form input[type="email"],
+.signup-form input[type="tel"],
+.signup-form input[type="password"]{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    font-size:14px;
+    font-family:'Poppins',sans-serif;
+}
+.signup-form input[type="text"]:focus,
+.signup-form input[type="email"]:focus,
+.signup-form input[type="tel"]:focus,
+.signup-form input[type="password"]:focus{
+    outline:none;
+    border-color:#0a2540;
+    box-shadow:0 0 5px rgba(10,37,64,0.2);
+}
+.signup-form small{
+    display:block;
+    color:#999;
+    font-size:12px;
+    margin-top:5px;
+}
+.terms-agree{
+    margin:20px 0;
+    font-size:13px;
+}
+.terms-agree label{
+    display:flex;
+    align-items:flex-start;
+    margin-bottom:0;
+}
+.terms-agree input[type="checkbox"]{
+    margin-right:8px;
+    margin-top:3px;
+    cursor:pointer;
+}
+.terms-agree a{
+    color:#0a2540;
+    text-decoration:none;
+}
+.terms-agree a:hover{
+    text-decoration:underline;
+}
+.signup-btn{
+    width:100%;
+    background:#0a2540;
+    color:#fff;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+.signup-btn:hover{
+    background:#8ef1c7;
+    color:#0a2540;
+}
+.signin-link{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+}
+.signin-link a{
+    color:#0a2540;
+    text-decoration:none;
+    font-weight:600;
+}
+.signin-link a:hover{
+    text-decoration:underline;
+}
+.signup-image{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 50px rgba(10,37,64,0.25);
+    order:1;
+    transition:0.3s;
+}
+.signup-image img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+/* FEEDBACK SECTION */
+.feedback-section{
+    background:linear-gradient(135deg, #00ffd5 0%, #00f7ff 100%);
+    padding:80px 8%;
+    margin-bottom:0;
+    color:#fff;
+}
+.feedback-container{
+    margin-top:40px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,248,245,0.95) 100%);
+    padding:50px;
+    border-radius:15px;
+    box-shadow:0 10px 40px rgba(218, 234, 245, 0.697);
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    border-top:5px solid #8ef1c7;
+}
+.feedback-container .form-group{
+    margin-bottom:25px;
+}
+.feedback-container label{
+    display:block;
+    color:#cafffd;
+    font-weight:600;
+    margin-bottom:10px;
+    font-size:14px;
+}
+.feedback-container input,
+.feedback-container select,
+.feedback-container textarea{
+    width:100%;
+    padding:12px;
+    border:1.5px solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+    font-family:'Poppins',sans-serif;
+    transition:0.3s;
+}
+.feedback-container input:focus,
+.feedback-container select:focus,
+.feedback-container textarea:focus{
+    outline:none;
+    border-color:#b4fffc;
+    box-shadow:0 0 8px rgba(10,37,64,0.15);
+}
+.feedback-btn{
+    width:100%;
+    background:linear-gradient(135deg, #8ef1c7 0%, #5dd4a4 100%);
+    color:#0a2540;
+    padding:14px 30px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.3s;
+}
+.feedback-btn:hover{
+    background:linear-gradient(135deg, #5dd4a4 0%, #3db88a 100%);
+    transform:translateY(-2px);
+    box-shadow:0 5px 20px rgba(10,37,64,0.3);
+}
+.feedback-btn:active{
+    transform:translateY(0px);
+}
+
+/* FAQS SECTION */
+.faqs-container{
+    max-width:800px;
+    margin:0 auto;
+    text-align:left;
+}
+.faq-item{
+    background:linear-gradient(135deg, #f0f8f5 0%, #e8f0f2 100%);
+    padding:25px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 3px 15px rgba(10,37,64,0.1);
+    transition:0.3s;
+    border-left:5px solid #2c5aa0;
+}
+.faq-item:hover{
+    box-shadow:0 5px 25px rgba(0,0,0,0.12);
+}
+.faq-item h3{
+    color:#0a2540;
+    cursor:pointer;
+    margin:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:16px;
+    padding-right:20px;
+    position:relative;
+}
+.faq-item h3::after{
+    content:"▼";
+    font-size:12px;
+    transition:transform 0.3s ease;
+}
+.faq-item h3.active::after{
+    transform:rotate(180deg);
+}
+.faq-item p{
+    color:#666;
+    margin:15px 0 0 0;
+    display:none;
+    font-size:14px;
+    line-height:1.6;
+}
+.faq-item p.show{
+    display:block;
+    animation:slideDown 0.3s ease;
+}
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+    .mission,.about,.signin-container,.signup-container{
+        grid-template-columns:1fr;
+    }
+    header{
+        padding:15px 20px;
+    }
+    .signin-image,.signup-image{
+        order:-1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDEBAR NAVIGATION -->
+<div class="left-sidebar">
+    <a href="#home" title="Home">🏠</a>
+    <a href="#tickets" title="Tickets">🎟️</a>
+    <a href="#offers" title="Offers">🎁</a>
+    <a href="#faqs" title="FAQs">❓</a>
+    <a href="#feedback" title="Feedback" class="feedback-btn">✉️</a>
+</div>
+
+<header>
+    <div style="display:flex; align-items:center; gap:10px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="8" width="36" height="20" rx="3" fill="#0a2540" stroke="#8ef1c7" stroke-width="1.5"/>
+            <rect x="6" y="10" width="8" height="6" rx="1" fill="#8ef1c7"/>
+            <rect x="18" y="10" width="8" height="6" rx="1" fill="#8ef1c7"/>
+            <circle cx="8" cy="32" r="2.5" fill="#0a2540" stroke="#8ef1c7" stroke-width="1"/>
+            <circle cx="32" cy="32" r="2.5" fill="#0a2540" stroke="#8ef1c7" stroke-width="1"/>
+            <path d="M 4 28 L 4 30 M 36 28 L 36 30" stroke="#0a2540" stroke-width="1.5"/>
+            <text x="20" y="37" font-size="3" font-weight="bold" fill="#0a2540" text-anchor="middle">BUS</text>
+        </svg>
+        <strong style="font-size:1.3rem; color:#0a2540;">ShreeBus</strong>
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#offers">Offers</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#signin" class="cta">Sign In</a>
+        <a href="#signup" class="cta">Sign Up</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Your Trusted Travel<br>Booking Partner</h1>
+        <p style="font-size:18px; margin:15px 0;">Book Bus, Train & Travel Packages - Best Prices Guaranteed</p>
+        <button onclick="document.querySelector('.section.center').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+    </div>
+</section>
+
+<section class="section center">
+    <h2>Book Your Journey with Confidence</h2>
+
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <img src="Secure Booking.jpeg" alt="Secure Booking" class="benefit-img">
+            <div class="benefit-content">
+                <div class="benefit-icon"></div>
+                <h3>Secure Booking</h3>
+                <p>100% secure SSL encrypted payment gateway. Your personal and financial data is completely protected with industry-leading security.</p>
+            </div>
+        </div>
+
+        <div class="benefit-card">
+            <img src="best pricces.jpeg" alt="Best Prices" class="benefit-img">
+            <div class="benefit-content">
+                <div class="benefit-icon"></div>
+                <h3>Best Prices Guaranteed</h3>
+                <p>Lowest fares guaranteed on all routes. Compare and save up to 30% on your bookings with our price match guarantee.</p>
+            </div>
+        </div>
+
+        <div class="benefit-card">
+            <img src="customer support.jpeg" alt="24/7 Customer Support" class="benefit-img">
+            <div class="benefit-content">
+                <div class="benefit-icon"></div>
+                <h3>24/7 Customer Support</h3>
+                <p>Round-the-clock customer support available via phone, email, and live chat. Our team is always ready to help you.</p>
+            </div>
+        </div>
+
+        <div class="benefit-card">
+            <img src="easy cancellation1.jpeg" alt="Easy Cancellation" class="benefit-img">
+            <div class="benefit-content">
+                <div class="benefit-icon">↩</div>
+                <h3>Easy Cancellation</h3>
+                <p>Hassle-free cancellation policy. Cancel your booking up to 24 hours before travel and get a full refund with no questions asked.</p>
+            </div>
+        </div>
+
+        <div class="benefit-card">
+            <img src="multiple payment.jpeg" alt="Multiple Payment Options" class="benefit-img">
+            <div class="benefit-content">
+                <div class="benefit-icon"></div>
+                <h3>Multiple Payment Options</h3>
+                <p>Choose from credit card, debit card, net banking, mobile wallets, and UPI. Flexible payment methods for your convenience.</p>
+            </div>
+        </div>
+
+        <div class="benefit-card">
+            <img src="instant.jpeg" alt="Instant Confirmation" class="benefit-img">
+            <div class="benefit-content">
+                <div class="benefit-icon"></div>
+                <h3>Instant Confirmation</h3>
+                <p>Get instant booking confirmation via email and SMS. Receive your e-ticket immediately with all travel details and seat information.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section id="tickets" class="section center">
+    <h2>Tickets & Offers</h2>
+    
+    <!-- POPULAR TICKETS SUBSECTION -->
+    <div style="text-align:left; margin-top:40px;">
+        <h3 style="margin-bottom:20px; text-align:center;">🎟️ Popular Bus Tickets</h3>
+        <div class="popular-tickets">
+            <div class="ticket-card">
+                <div class="ticket-route">Sangola → Pune</div>
+                <div class="ticket-details">
+                    <div class="ticket-info">
+                        <div class="ticket-time">06:00 AM</div>
+                        <div class="ticket-label">Departure</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">09:30 AM</div>
+                        <div class="ticket-label">Arrival</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">3.5 Hrs</div>
+                        <div class="ticket-label">Duration</div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#666;">📍 From: Sangola Bus Station | To: Pune Central Hub</p>
+                <div class="ticket-price">₹250 - ₹350</div>
+                <button class="ticket-btn">Book Now</button>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-route">Mumbai → Bangalore</div>
+                <div class="ticket-details">
+                    <div class="ticket-info">
+                        <div class="ticket-time">11:00 PM</div>
+                        <div class="ticket-label">Departure</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">06:00 AM</div>
+                        <div class="ticket-label">Arrival</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">19 Hrs</div>
+                        <div class="ticket-label">Duration</div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#666;">📍 From: Mumbai Bus Terminal | To: Bangalore Metro Hub</p>
+                <div class="ticket-price">₹800 - ₹1200</div>
+                <button class="ticket-btn">Book Now</button>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-route">Delhi → Agra</div>
+                <div class="ticket-details">
+                    <div class="ticket-info">
+                        <div class="ticket-time">07:00 AM</div>
+                        <div class="ticket-label">Departure</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">10:30 AM</div>
+                        <div class="ticket-label">Arrival</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">3.5 Hrs</div>
+                        <div class="ticket-label">Duration</div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#666;">📍 From: Delhi ISBT | To: Agra Fort Station</p>
+                <div class="ticket-price">₹300 - ₹450</div>
+                <button class="ticket-btn">Book Now</button>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-route">Chennai → Hyderabad</div>
+                <div class="ticket-details">
+                    <div class="ticket-info">
+                        <div class="ticket-time">10:00 PM</div>
+                        <div class="ticket-label">Departure</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">07:00 AM</div>
+                        <div class="ticket-label">Arrival</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">9 Hrs</div>
+                        <div class="ticket-label">Duration</div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#666;">📍 From: Chennai Central | To: Hyderabad Bus Stand</p>
+                <div class="ticket-price">₹550 - ₹850</div>
+                <button class="ticket-btn">Book Now</button>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-route">Kolkata → Siliguri</div>
+                <div class="ticket-details">
+                    <div class="ticket-info">
+                        <div class="ticket-time">08:00 PM</div>
+                        <div class="ticket-label">Departure</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">07:00 AM</div>
+                        <div class="ticket-label">Arrival</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">11 Hrs</div>
+                        <div class="ticket-label">Duration</div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#666;">📍 From: Kolkata Bus Depot | To: Siliguri Station</p>
+                <div class="ticket-price">₹400 - ₹650</div>
+                <button class="ticket-btn">Book Now</button>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-route">Goa → Bangalore</div>
+                <div class="ticket-details">
+                    <div class="ticket-info">
+                        <div class="ticket-time">09:00 PM</div>
+                        <div class="ticket-label">Departure</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">06:00 AM</div>
+                        <div class="ticket-label">Arrival</div>
+                    </div>
+                    <div class="ticket-info">
+                        <div class="ticket-time">9 Hrs</div>
+                        <div class="ticket-label">Duration</div>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#666;">📍 From: Goa Bus Station | To: Bangalore Terminal</p>
+                <div class="ticket-price">₹600 - ₹950</div>
+                <button class="ticket-btn">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFERS SUBSECTION -->
+    <div style="text-align:left; margin-top:50px;">
+        <h3 style="margin-bottom:20px; text-align:center;">🎁 Current Offers</h3>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-badge">20% OFF</div>
+                <h3>Bus Tickets</h3>
+                <div class="coupon-code">BUS20</div>
+                <div class="offer-details">
+                    ✓ Valid on all bus routes<br>
+                    ✓ Minimum booking: ₹500<br>
+                    ✓ Valid till: 31st Jan 2026<br>
+                    ✓ 1 coupon per account
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">15% OFF</div>
+                <h3>Train Tickets</h3>
+                <div class="coupon-code">TRAIN15</div>
+                <div class="offer-details">
+                    ✓ Valid on all trains<br>
+                    ✓ Minimum booking: ₹1000<br>
+                    ✓ Valid till: 31st Jan 2026<br>
+                    ✓ Unlimited usage
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">25% OFF</div>
+                <h3>Flight Bookings</h3>
+                <div class="coupon-code">FLY25</div>
+                <div class="offer-details">
+                    ✓ Valid on domestic flights<br>
+                    ✓ Minimum booking: ₹3000<br>
+                    ✓ Valid till: 28th Feb 2026<br>
+                    ✓ 1 coupon per booking
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">30% OFF</div>
+                <h3>Hotel Stays</h3>
+                <div class="coupon-code">STAY30</div>
+                <div class="offer-details">
+                    ✓ Valid on 3+ night stays<br>
+                    ✓ Minimum booking: ₹2000<br>
+                    ✓ Valid till: 28th Feb 2026<br>
+                    ✓ Applicable to verified guests
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">50% CASHBACK</div>
+                <h3>First Time Users</h3>
+                <div class="coupon-code">FIRST50</div>
+                <div class="offer-details">
+                    ✓ 50% cashback on first booking<br>
+                    ✓ Maximum cashback: ₹500<br>
+                    ✓ Valid till: 31st Jan 2026<br>
+                    ✓ New users only
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-badge">₹200 FLAT</div>
+                <h3>Referral Bonus</h3>
+                <div class="coupon-code">REFER200</div>
+                <div class="offer-details">
+                    ✓ ₹200 for each referral<br>
+                    ✓ Referred friend gets ₹100<br>
+                    ✓ Minimum booking: ₹1000<br>
+                    ✓ Unlimited referrals allowed
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+    <div class="search-container">
+        <div class="form-group">
+            <label>From</label>
+            <input type="text" placeholder="Enter departure city">
+        </div>
+        <div class="form-group">
+            <label>To</label>
+            <input type="text" placeholder="Enter destination city">
+        </div>
+        <div class="form-group">
+            <label>Departure Date</label>
+            <input type="date">
+        </div>
+        <div class="form-group">
+            <label>Return Date</label>
+            <input type="date">
+        </div>
+        <div class="form-group">
+            <label>Passengers</label>
+            <select>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5+</option>
+            </select>
+        </div>
+        <button class="search-btn">Search</button>
+    </div>
+</section>
+
+<!-- TRAVEL OPTIONS -->
+<section class="travel-types">
+    <div class="travel-option">
+        <h3>🚌 Bus</h3>
+        <p>Comfortable & Affordable</p>
+    </div>
+    <div class="travel-option">
+        <h3>🚆 Train</h3>
+        <p>Fast & Reliable</p>
+    </div>
+    <div class="travel-option">
+        <h3>✈️ Flight</h3>
+        <p>Quick Travel</p>
+    </div>
+    <div class="travel-option">
+        <h3>🏨 Hotels</h3>
+        <p>Best Stays</p>
+    </div>
+</section>
+
+<!-- BUS FACILITIES SECTION -->
+<section class="section center facilities-section">
+    <h2>Facilities in Our Buses</h2>
+    <p style="margin-bottom:50px; color:#666; font-size:16px;">Experience comfort and convenience on every journey</p>
+    
+    <div class="facilities-grid">
+        <div class="facility-card">
+            <div class="facility-icon">📡</div>
+            <h3>High-Speed WiFi</h3>
+            <p>Stay connected throughout your journey with complimentary high-speed WiFi on all our buses.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">❄️</div>
+            <h3>Air Conditioning</h3>
+            <p>Climate-controlled interior with advanced AC systems for a comfortable ride in all weather conditions.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">🪑</div>
+            <h3>Spacious Seats</h3>
+            <p>Extra-wide, reclining seats with cushioned support for maximum comfort during long journeys.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">🔋</div>
+            <h3>USB Charging Points</h3>
+            <p>Individual charging points at every seat to keep your devices powered throughout the journey.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">🛡️</div>
+            <h3>Safety Features</h3>
+            <p>Advanced safety systems including GPS tracking, emergency exits, and trained safety personnel onboard.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">🍱</div>
+            <h3>Food & Beverages</h3>
+            <p>Complimentary snacks and beverages available, with optional meal services for long-distance routes.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">📺</div>
+            <h3>Entertainment System</h3>
+            <p>On-board movies, music, and games to keep you entertained during your travel.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">♿</div>
+            <h3>Wheelchair Accessible</h3>
+            <p>Specially designed accessible entry and spacious seating areas for guests with mobility needs.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">🧼</div>
+            <h3>Clean & Hygienic</h3>
+            <p>Regular sanitization, clean restrooms, and hygiene protocols ensuring a safe travel environment.</p>
+        </div>
+    </div>
+</section>
+
+<section id="signin" class="section">
+    <div class="signin-container">
+        <div class="signin-form">
+            <h2>Sign In to Your Account</h2>
+            <p>Already have an account? Log in to view your bookings and manage your travel plans.</p>
+            
+            <form onsubmit="handleSignIn(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="signin-btn">Sign In</button>
+            </form>
+            
+            <div class="signup-link">
+                <p>Don't have an account? <a href="#signup">Sign Up Now</a></p>
+            </div>
+        </div>
+        
+        <div class="signin-image">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800" alt="Travel Booking">
+        </div>
+    </div>
+</section>
+
+<section id="signup" class="section">
+    <div class="signup-container">
+        <div class="signup-image">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Travel Adventure">
+        </div>
+        
+        <div class="signup-form">
+            <h2>Create Your Account</h2>
+            <p>Join millions of travelers and book your journey with us today.</p>
+            
+            <form onsubmit="handleSignUp(event)">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="Create a strong password" required>
+                    <small>Password must be at least 8 characters with uppercase, lowercase, and numbers</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                
+                <div class="terms-agree">
+                    <label>
+                        <input type="checkbox" id="terms" name="terms" required> I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="signup-btn">Create Account</button>
+            </form>
+            
+            <div class="signin-link">
+                <p>Already have an account? <a href="#signin">Sign In Now</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFERS SECTION -->
+
+
+<!-- FAQS SECTION -->
+<section id="faqs" class="section center">
+    <h2>Frequently Asked Questions</h2>
+    <p style="margin-bottom:40px; color:#666; font-size:16px;">Find answers to common questions about ShreeBus</p>
+    
+    <div class="faqs-container">
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">How do I book a ticket on ShreeBus?</h3>
+            <p>Select your source and destination, choose your travel date, compare prices and services, then proceed to payment. You'll receive your e-ticket via email and SMS instantly.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">What payment methods do you accept?</h3>
+            <p>We accept all major credit cards, debit cards, net banking, digital wallets (Google Pay, Apple Pay, PhonePe), and UPI payments. All transactions are secure and encrypted.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">Can I cancel or modify my booking?</h3>
+            <p>Yes! You can cancel up to 24 hours before travel for a full refund with no questions asked. Modifications are also allowed based on seat availability.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">Is my personal information safe with ShreeBus?</h3>
+            <p>Absolutely! We use 100% SSL encrypted payment gateway. Your personal and financial data is completely protected with industry-leading security standards.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">How can I contact customer support?</h3>
+            <p>You can reach our 24/7 customer support team via phone, email at support@shreebus.com, or through live chat on our website. We're always here to help!</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">What if I miss my bus/train?</h3>
+            <p>Contact our customer support immediately. Depending on availability, we can help you book an alternative service or process a refund.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">Are there any hidden charges?</h3>
+            <p>No hidden charges! The price you see is the final price. Taxes and platform fees, if any, are clearly displayed before you complete the payment.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleFAQ(this)">How do I apply a coupon code?</h3>
+            <p>During checkout, you'll see a "Apply Coupon" field. Enter your coupon code and click apply. The discount will be instantly deducted from your total fare.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEEDBACK SECTION -->
+<section id="feedback" class="feedback-section">
+    <div class="section center">
+        <h2>We'd Love Your Feedback</h2>
+        <p style="margin-bottom:30px; color:#0dde98; font-size:16px;">Help us improve by sharing your experience with ShreeBus</p>
+        
+        <div class="feedback-container">
+            <form onsubmit="handleFeedback(event)">
+                <div class="form-group" style="text-align:left; max-width:600px; margin:0 auto;">
+                    <label for="feedback-name">Your Name</label>
+                    <input type="text" id="feedback-name" name="name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group" style="text-align:left; max-width:600px; margin:0 auto;">
+                    <label for="feedback-email">Email Address</label>
+                    <input type="email" id="feedback-email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group" style="text-align:left; max-width:600px; margin:0 auto;">
+                    <label for="feedback-rating">Rate Your Experience</label>
+                    <select id="feedback-rating" name="rating" required style="padding:12px; border:1px solid #ddd; border-radius:5px; font-size:14px;">
+                        <option value="">Select a rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                        <option value="4">⭐⭐⭐⭐ Very Good</option>
+                        <option value="3">⭐⭐⭐ Good</option>
+                        <option value="2">⭐⭐ Fair</option>
+                        <option value="1">⭐ Poor</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" style="text-align:left; max-width:600px; margin:0 auto;">
+                    <label for="feedback-message">Your Feedback</label>
+                    <textarea id="feedback-message" name="message" placeholder="Tell us what you think..." rows="5" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:5px; font-size:14px; font-family:'Poppins',sans-serif; resize:vertical;"></textarea>
+                </div>
+                
+                <button type="submit" class="feedback-btn">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- WHY MILLIONS TRUST US SECTION -->
+<section class="section center trust-section">
+    <h2>Why Millions Trust Us</h2>
+    <div class="testimonials">
+        <div class="testimonial-card">
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+            </div>
+            <p>"Great experience! Booked my bus ticket in 2 minutes. Highly recommended!"</p>
+            <h4>- Rahul Sharma</h4>
+            <p style="font-size:12px; color:#666;">Bus Traveler</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+            </div>
+            <p>"Best prices for train tickets! Saved ₹500 on my booking. Amazing service."</p>
+            <h4>- Priya Patel</h4>
+            <p style="font-size:12px; color:#666;">Train Traveler</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+            </div>
+            <p>"24/7 customer support is excellent. They helped me reschedule my flight easily."</p>
+            <h4>- Amit Kumar</h4>
+            <p style="font-size:12px; color:#666;">Frequent Traveler</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>About ShreeBus</h4>
+            <p>Your one-stop solution for all travel bookings and reservations across buses, trains, and travel packages.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#tickets">Tickets</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About Us</a>
+            <a href="#signin">Sign In</a>
+            <a href="#signup">Sign Up</a>
+        </div>
+        <div class="footer-section">
+            <h4>Contact Us</h4>
+            <p><strong>Email:</strong> support@shreebus.com</p>
+            <p><strong>Phone:</strong> +1-800-TRAVEL-1</p>
+            <p><strong>Address:</strong> 123 Travel Street, Journey City, JC 12345</p>
+        </div>
+        <div class="footer-section">
+            <h4>Customer Support</h4>
+            <p>Available 24/7 for your queries</p>
+            <a href="mailto:support@shreebus.com">Email Support</a>
+            <a href="#">Live Chat</a>
+            <a href="#">FAQ</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 ShreeBus | All rights reserved | <a href="#" style="color:#8ef1c7;">Privacy Policy</a> | <a href="#" style="color:#8ef1c7;">Terms of Service</a></p>
+    </div>
+</footer>
+
+<script>
+function handleSignIn(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    // Validation
+    if (!email || !password) {
+        alert('Please fill in all fields');
+        return;
+    }
+    
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    if (password.length < 6) {
+        alert('Password must be at least 6 characters long');
+        return;
+    }
+    
+    // Simulate sign-in process
+    alert('Sign in successful! Welcome ' + email);
+    console.log('User signed in with email:', email);
+    
+    // Reset form
+    document.querySelector('form').reset();
+    
+    // You can add your backend API call here
+    // fetch('/api/signin', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ email, password })
+    // }).then(res => res.json()).then(data => {
+    //     // Handle response
+    // });
+}
+
+function handleSignUp(event) {
+    event.preventDefault();
+    
+    const fullname = document.getElementById('fullname').value;
+    const email = document.getElementById('signup-email').value;
+    const phone = document.getElementById('phone').value;
+    const password = document.getElementById('signup-password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const terms = document.getElementById('terms').checked;
+    
+    // Validation
+    if (!fullname || !email || !phone || !password || !confirmPassword) {
+        alert('Please fill in all fields');
+        return;
+    }
+    
+    if (fullname.length < 3) {
+        alert('Full name must be at least 3 characters long');
+        return;
+    }
+    
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    if (!/^\d{10}$/.test(phone.replace(/\D/g, ''))) {
+        alert('Please enter a valid 10-digit phone number');
+        return;
+    }
+    
+    if (password.length < 8) {
+        alert('Password must be at least 8 characters long');
+        return;
+    }
+    
+    if (!/[A-Z]/.test(password)) {
+        alert('Password must contain at least one uppercase letter');
+        return;
+    }
+    
+    if (!/[a-z]/.test(password)) {
+        alert('Password must contain at least one lowercase letter');
+        return;
+    }
+    
+    if (!/[0-9]/.test(password)) {
+        alert('Password must contain at least one number');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+    }
+    
+    if (!terms) {
+        alert('Please agree to the Terms & Conditions and Privacy Policy');
+        return;
+    }
+    
+    // Simulate sign-up process
+    alert('Account created successfully! Welcome ' + fullname + '.\n\nA verification email has been sent to ' + email);
+    console.log('User signed up:', { fullname, email, phone });
+    
+    // Reset form
+    document.querySelector('form').reset();
+    
+    // You can add your backend API call here
+    // fetch('/api/signup', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ fullname, email, phone, password })
+    // }).then(res => res.json()).then(data => {
+    //     // Handle response
+    // });
+}
+
+function handleFeedback(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('feedback-name').value;
+    const email = document.getElementById('feedback-email').value;
+    const rating = document.getElementById('feedback-rating').value;
+    const message = document.getElementById('feedback-message').value;
+    
+    // Validation
+    if (!name || !email || !rating || !message) {
+        alert('Please fill in all fields');
+        return;
+    }
+    
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    if (message.length < 10) {
+        alert('Please provide feedback with at least 10 characters');
+        return;
+    }
+    
+    // Simulate feedback submission
+    const ratingText = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][rating - 1];
+    alert('Thank you for your feedback, ' + name + '!\n\nRating: ' + ratingText + '\n\nWe appreciate your valuable input and will work to improve our service.');
+    console.log('Feedback submitted:', { name, email, rating, message });
+    
+    // Reset form
+    document.querySelector('.feedback-container form').reset();
+    
+    // You can add your backend API call here
+    // fetch('/api/feedback', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ name, email, rating, message })
+    // }).then(res => res.json()).then(data => {
+    //     // Handle response
+    // });
+}
+
+function toggleFAQ(element) {
+    const paragraph = element.nextElementSibling;
+    
+    // Close all other FAQs
+    const allItems = document.querySelectorAll('.faq-item h3');
+    allItems.forEach(item => {
+        if (item !== element) {
+            item.classList.remove('active');
+            item.nextElementSibling.classList.remove('show');
+        }
+    });
+    
+    // Toggle current FAQ
+    element.classList.toggle('active');
+    paragraph.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
